@@ -1,0 +1,2386 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12345a">
+<meta name="description" content="เว็บไซต์โรงเรียนวังกะพ้อ ข่าวสาร กิจกรรม และประชาสัมพันธ์">
+<title>Wangkaphor School | โรงเรียนวังกะพ้อ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#12345a;
+  --blue:#1768b3;
+  --blue2:#398bd0;
+  --sky:#eaf4ff;
+  --bg:#f3f7fc;
+  --white:#ffffff;
+  --text:#172b43;
+  --muted:#718198;
+  --border:#e2eaf3;
+  --green:#15966a;
+  --red:#d94343;
+  --orange:#e89a35;
+  --shadow:0 8px 28px rgba(20,55,90,.08);
+  --radius:17px;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Prompt',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+.topbar{
+  height:70px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:24px;
+  box-shadow:0 5px 15px #1768b333;
+}
+
+.brand h2{
+  font-size:16px;
+  margin:0;
+  color:var(--navy);
+}
+
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.user-pill{
+  background:var(--sky);
+  color:var(--navy);
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:11px;
+}
+
+.save-indicator{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  color:var(--green);
+  background:#e9f8f1;
+  padding:8px 11px;
+  border-radius:30px;
+}
+
+.save-dot{
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+}
+
+.layout{
+  display:flex;
+  min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+  width:248px;
+  background:var(--navy);
+  color:white;
+  padding:22px 14px;
+  flex-shrink:0;
+}
+
+.side-label{
+  font-size:10px;
+  color:#9bb9d7;
+  margin:20px 12px 10px;
+  letter-spacing:1px;
+}
+
+.nav-btn{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#d8e6f5;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  border-radius:12px;
+  text-align:left;
+  font-size:12px;
+  margin:3px 0;
+  transition:.2s;
+}
+
+.nav-btn .emoji{
+  font-size:20px;
+  width:27px;
+  text-align:center;
+}
+
+.nav-btn:hover,.nav-btn.active{
+  background:#28537e;
+  color:white;
+}
+
+.nav-btn.active{
+  box-shadow:inset 3px 0 #66b9f5;
+}
+
+.main{
+  flex:1;
+  min-width:0;
+  padding:28px;
+  max-width:1550px;
+  margin:auto;
+  width:100%;
+}
+
+.page{
+  display:none;
+  animation:fade .22s ease;
+}
+
+.page.active{display:block}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
+}
+
+.page-head h1{
+  font-size:25px;
+  color:var(--navy);
+  margin:0;
+}
+
+.page-head p{
+  font-size:12px;
+  color:var(--muted);
+  margin:5px 0;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:11px;
+  font-weight:500;
+  transition:.2s;
+}
+
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--navy)}
+.btn-light{background:var(--sky);color:var(--blue)}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.btn-success{background:#e7f8f0;color:var(--green)}
+.btn-white{background:white;color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.hero{
+  border-radius:21px;
+  padding:32px;
+  background:linear-gradient(120deg,#12345a,#1768b3,#53a9e8);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+  margin-bottom:24px;
+  min-height:205px;
+  box-shadow:0 12px 35px #1768b322;
+}
+
+.hero h1{font-size:28px;margin:0 0 8px}
+.hero p{font-size:12px;color:#e2f1ff;margin:0;line-height:1.9}
+.hero-icon{font-size:90px;opacity:.9}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+
+.stat-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.stat-icon{
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:var(--sky);
+  display:grid;
+  place-items:center;
+  font-size:26px;
+}
+
+.stat-card strong{
+  font-size:23px;
+  color:var(--navy);
+  display:block;
+}
+
+.stat-card small{font-size:11px;color:var(--muted)}
+
+.section-title{
+  font-size:17px;
+  color:var(--navy);
+  margin:27px 0 14px;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.menu-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.menu-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.menu-cover{
+  height:105px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:49px;
+  margin-bottom:13px;
+}
+
+.menu-card strong{font-size:12px;color:var(--navy)}
+.menu-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
+.cover-news{background:#fff2dc}
+.cover-event{background:#e5f8f0}
+.cover-scholar{background:#f0eaff}
+.cover-award{background:#fff0e6}
+.cover-lost{background:#e5f6f9}
+.cover-school{background:#eaf0ff}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+.search{
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:11px 14px;
+  outline:none;
+  min-width:220px;
+  font-size:11px;
+}
+
+.search:focus,.field:focus{border-color:var(--blue)}
+
+.activity-grid,.news-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.activity-card,.news-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.activity-cover{
+  height:150px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#ddecff,#b9d9f5);
+  font-size:65px;
+}
+
+.activity-content{padding:16px}
+
+.activity-content h3{
+  font-size:14px;
+  color:var(--navy);
+  margin:10px 0 8px;
+  overflow-wrap:anywhere;
+}
+
+.activity-content p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin:5px 0;
+  overflow-wrap:anywhere;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--sky);
+  color:var(--blue);
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.card-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.card-actions button{font-size:10px;padding:8px 11px}
+
+.empty{
+  background:white;
+  border:1px dashed #cbd9e8;
+  border-radius:16px;
+  padding:43px 15px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.empty div{font-size:43px;margin-bottom:10px}
+
+.form-card{max-width:750px}
+
+.field-group{margin:14px 0}
+
+.field-group label{
+  display:block;
+  font-size:11px;
+  margin-bottom:7px;
+  color:var(--navy);
+  font-weight:500;
+}
+
+.field{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  background:white;
+  font-size:12px;
+  outline:none;
+  color:var(--text);
+}
+
+textarea.field{resize:vertical;min-height:110px}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(8,26,47,.58);
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal-backdrop.show{display:flex}
+
+.modal{
+  width:100%;
+  max-width:560px;
+  max-height:91vh;
+  overflow:auto;
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 20px 70px rgba(0,0,0,.2);
+}
+
+.modal h2{font-size:19px;color:var(--navy);margin:0 0 15px}
+
+.modal-footer{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:20px;
+}
+
+.login-logo{text-align:center;font-size:55px}
+
+.login-panel{
+  max-width:400px;
+  margin:40px auto;
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+.detail-text{
+  line-height:2;
+  font-size:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.toast-area{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.toast{
+  background:#12345a;
+  color:white;
+  padding:13px 17px;
+  border-radius:12px;
+  font-size:11px;
+  box-shadow:var(--shadow);
+  animation:fade .2s;
+  max-width:min(360px,calc(100vw - 36px));
+}
+
+.toast.error{background:#a72c35}
+.toast.success{background:#087a55}
+
+.save-note{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.manage-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+
+.manage-row:last-child{border-bottom:0}
+
+.manage-row-title{
+  min-width:0;
+  flex:1;
+  font-size:12px;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+
+.manage-row-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:35px 10px;
+}
+
+.file-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+
+@media(max-width:1050px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .activity-grid,.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .topbar{padding:0 12px;height:62px}
+  .brand h2{font-size:12px}
+  .brand small{font-size:9px}
+  .logo{width:37px;height:37px}
+  .layout{display:block}
+  .sidebar{
+    width:100%;
+    padding:8px;
+    display:flex;
+    overflow-x:auto;
+    position:sticky;
+    top:62px;
+    z-index:40;
+  }
+  .side-label{display:none}
+  .nav-btn{
+    width:auto;
+    flex-shrink:0;
+    padding:9px 12px;
+    font-size:10px;
+  }
+  .nav-btn .emoji{font-size:16px;width:auto}
+  .main{padding:16px 12px}
+  .hero{padding:22px;min-height:150px}
+  .hero h1{font-size:20px}
+  .hero-icon{font-size:55px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .activity-grid,.news-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:20px}
+  .user-pill{font-size:9px;padding:7px 9px}
+  .form-row{grid-template-columns:1fr}
+  .search{width:100%;min-width:0}
+  .save-indicator{font-size:0;padding:9px}
+  .save-dot{width:8px;height:8px}
+  .modal{padding:19px}
+}
+
+@media(max-width:380px){
+  .user-pill{display:none}
+  .hero{padding:18px}
+  .hero h1{font-size:18px}
+  .stat-icon{width:42px;height:42px;font-size:21px}
+  .stat-card strong{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🏫</div>
+    <div>
+      <h2>WANGKAPHOR SCHOOL</h2>
+      <small>โรงเรียนวังกะพ้อ | SCHOOL PORTAL</small>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="save-indicator" title="ระบบบันทึกข้อมูลอัตโนมัติ">
+      <span class="save-dot"></span>
+      <span id="saveStatus">บันทึกอัตโนมัติ</span>
+    </div>
+    <span class="user-pill" id="userStatus">ผู้ใช้งานทั่วไป</span>
+    <button class="btn btn-light" id="loginButton" onclick="openLogin()">เข้าสู่ระบบ</button>
+    <button class="btn btn-light" id="logoutButton" onclick="logout()" hidden>ออกจากระบบ</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="side-label">MAIN MENU</div>
+
+  <button class="nav-btn active" data-page="home">
+    <span class="emoji">🏠</span> หน้าแรก
+  </button>
+
+  <button class="nav-btn" data-page="news">
+    <span class="emoji">📰</span> ข่าวประชาสัมพันธ์
+  </button>
+
+  <button class="nav-btn" data-page="activities">
+    <span class="emoji">📅</span> กิจกรรมโรงเรียน
+  </button>
+
+  <button class="nav-btn" data-page="scholarships">
+    <span class="emoji">🎓</span> ทุนการศึกษา
+  </button>
+
+  <button class="nav-btn" data-page="awards">
+    <span class="emoji">🏆</span> เกียรติบัตรและผลงาน
+  </button>
+
+  <button class="nav-btn" data-page="lost">
+    <span class="emoji">🎒</span> ของหายได้คืน
+  </button>
+
+  <div class="side-label">INFORMATION</div>
+
+  <button class="nav-btn" data-page="about">
+    <span class="emoji">🏫</span> เกี่ยวกับโรงเรียน
+  </button>
+
+  <div class="side-label">MANAGEMENT</div>
+
+  <button class="nav-btn" data-page="manage" id="manageNav" hidden>
+    <span class="emoji">⚙️</span> จัดการเว็บไซต์
+  </button>
+
+</aside>
+
+<main class="main">
+
+<section class="page active" id="page-home">
+
+  <div class="hero">
+    <div>
+      <h1>ยินดีต้อนรับสู่โรงเรียนวังกะพ้อ</h1>
+      <p>WANGKAPHOR SCHOOL — พื้นที่แห่งการเรียนรู้ ข่าวสาร และกิจกรรมของโรงเรียน</p>
+      <button class="btn btn-white" style="margin-top:20px" onclick="showPage('news')">
+        อ่านข่าวประชาสัมพันธ์ →
+      </button>
+    </div>
+    <div class="hero-icon">🏫</div>
+  </div>
+
+  <div class="grid">
+    <div class="card stat-card">
+      <div class="stat-icon">📰</div>
+      <div><strong id="statNews">0</strong><small>ข่าวประชาสัมพันธ์</small></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">📅</div>
+      <div><strong id="statActivities">0</strong><small>กิจกรรมโรงเรียน</small></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">🎓</div>
+      <div><strong id="statScholarships">0</strong><small>รายการทุนการศึกษา</small></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">เมนูหลักของเว็บไซต์</h2>
+
+  <div class="menu-grid">
+
+    <div class="menu-card" onclick="showPage('news')">
+      <div class="menu-cover cover-news">📰</div>
+      <strong>ข่าวประชาสัมพันธ์</strong>
+      <small>ข่าวสารและประกาศต่าง ๆ</small>
+    </div>
+
+    <div class="menu-card" onclick="showPage('activities')">
+      <div class="menu-cover cover-event">📅</div>
+      <strong>กิจกรรมโรงเรียน</strong>
+      <small>กิจกรรมและกำหนดการ</small>
+    </div>
+
+    <div class="menu-card" onclick="showPage('scholarships')">
+      <div class="menu-cover cover-scholar">🎓</div>
+      <strong>ทุนการศึกษา</strong>
+      <small>นักเรียนที่ได้รับทุน</small>
+    </div>
+
+    <div class="menu-card" onclick="showPage('awards')">
+      <div class="menu-cover cover-award">🏆</div>
+      <strong>เกียรติบัตรและผลงาน</strong>
+      <small>ความสามารถและความสำเร็จ</small>
+    </div>
+
+    <div class="menu-card" onclick="showPage('lost')">
+      <div class="menu-cover cover-lost">🎒</div>
+      <strong>ของหายได้คืน</strong>
+      <small>แจ้งของหายและของที่พบ</small>
+    </div>
+
+    <div class="menu-card" onclick="showPage('about')">
+      <div class="menu-cover cover-school">🏫</div>
+      <strong>เกี่ยวกับโรงเรียน</strong>
+      <small>ข้อมูลและประวัติโรงเรียน</small>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">กิจกรรมล่าสุด</h2>
+  <div class="activity-grid" id="homeActivities"></div>
+
+</section>
+
+<section class="page" id="page-news">
+
+  <div class="page-head">
+    <div>
+      <h1>📰 ข่าวประชาสัมพันธ์</h1>
+      <p>ติดตามข่าวสารและประกาศจากโรงเรียน</p>
+    </div>
+    <button class="btn btn-primary" onclick="openRecordForm('news')" id="addNewsButton" hidden>
+      ＋ เพิ่มข่าว
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="newsSearch" placeholder="ค้นหาข่าว..." oninput="renderNews()">
+  </div>
+
+  <div class="news-grid" id="newsList"></div>
+
+</section>
+
+<section class="page" id="page-activities">
+
+  <div class="page-head">
+    <div>
+      <h1>📅 กิจกรรมโรงเรียน</h1>
+      <p>รวมกิจกรรมและกำหนดการของโรงเรียนวังกะพ้อ</p>
+    </div>
+    <button class="btn btn-primary" onclick="openRecordForm('activity')" id="addActivityButton" hidden>
+      ＋ เพิ่มกิจกรรม
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="activitySearch" placeholder="ค้นหากิจกรรม..." oninput="renderActivities()">
+    <span class="tag">กิจกรรมทั้งหมด: <b id="activityCount">0</b></span>
+  </div>
+
+  <div class="activity-grid" id="activityList"></div>
+
+</section>
+
+<section class="page" id="page-scholarships">
+
+  <div class="page-head">
+    <div>
+      <h1>🎓 นักเรียนที่ได้รับทุนการศึกษา</h1>
+      <p>แสดงข้อมูลการได้รับทุนการศึกษาของนักเรียน</p>
+    </div>
+    <button class="btn btn-primary" onclick="openRecordForm('scholarship')" id="addScholarshipButton" hidden>
+      ＋ เพิ่มข้อมูล
+    </button>
+  </div>
+
+  <div class="activity-grid" id="scholarshipList"></div>
+
+</section>
+
+<section class="page" id="page-awards">
+
+  <div class="page-head">
+    <div>
+      <h1>🏆 นักเรียนที่ได้รับเกียรติบัตรและผลงาน</h1>
+      <p>รวบรวมผลงานและความสำเร็จของนักเรียน</p>
+    </div>
+    <button class="btn btn-primary" onclick="openRecordForm('award')" id="addAwardButton" hidden>
+      ＋ เพิ่มผลงาน
+    </button>
+  </div>
+
+  <div class="activity-grid" id="awardList"></div>
+
+</section>
+
+<section class="page" id="page-lost">
+
+  <div class="page-head">
+    <div>
+      <h1>🎒 ของหายได้คืน</h1>
+      <p>พื้นที่แจ้งของหายและประกาศสิ่งของที่พบ</p>
+    </div>
+    <button class="btn btn-primary" onclick="openRecordForm('lost')" id="addLostButton" hidden>
+      ＋ เพิ่มรายการ
+    </button>
+  </div>
+
+  <div class="activity-grid" id="lostList"></div>
+
+</section>
+
+<section class="page" id="page-about">
+
+  <div class="page-head">
+    <div>
+      <h1>🏫 เกี่ยวกับโรงเรียน</h1>
+      <p>ข้อมูลทั่วไปของโรงเรียนวังกะพ้อ</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:65px;text-align:center;padding:20px">🏫</div>
+    <h2 style="color:var(--navy);text-align:center">โรงเรียนวังกะพ้อ</h2>
+    <p style="text-align:center;color:var(--muted);font-size:12px">WANGKAPHOR SCHOOL</p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+    <h3 style="color:var(--navy);font-size:14px">ประวัติโรงเรียน</h3>
+    <p class="detail-text" id="schoolHistory"></p>
+    <h3 style="color:var(--navy);font-size:14px">วิสัยทัศน์</h3>
+    <p class="detail-text" id="schoolVision"></p>
+  </div>
+
+</section>
+
+<section class="page" id="page-manage">
+
+  <div class="page-head">
+    <div>
+      <h1>⚙️ จัดการเว็บไซต์</h1>
+      <p>ระบบจัดการข้อมูลสำหรับครูและผู้ดูแลเว็บไซต์</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card stat-card">
+      <div class="stat-icon">📰</div>
+      <div><strong id="manageNews">0</strong><small>ข่าวทั้งหมด</small></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">📅</div>
+      <div><strong id="manageActivities">0</strong><small>กิจกรรมทั้งหมด</small></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">🗂️</div>
+      <div><strong id="manageOther">0</strong><small>ข้อมูลอื่น ๆ</small></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">จัดการกิจกรรมทั้งหมด</h2>
+  <div class="card">
+    <p style="font-size:11px;color:var(--muted)">
+      สามารถแก้ไขหรือลบกิจกรรมจากรายการนี้ได้โดยตรง
+    </p>
+    <div id="manageActivityList"></div>
+  </div>
+
+  <h2 class="section-title">จัดการข่าวประชาสัมพันธ์</h2>
+  <div class="card">
+    <div id="manageNewsList"></div>
+  </div>
+
+  <h2 class="section-title">ข้อมูลโรงเรียน</h2>
+  <div class="card form-card">
+    <div class="field-group">
+      <label>ประวัติโรงเรียน</label>
+      <textarea class="field" id="editHistory"></textarea>
+    </div>
+    <div class="field-group">
+      <label>วิสัยทัศน์</label>
+      <textarea class="field" id="editVision"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="saveSchoolInfo()">บันทึกข้อมูลโรงเรียน</button>
+  </div>
+
+  <h2 class="section-title">ระบบสำรองข้อมูล</h2>
+  <div class="card">
+    <p style="font-size:11px;color:var(--muted);line-height:1.8">
+      ดาวน์โหลดข้อมูลทั้งหมดเพื่อเก็บเป็นไฟล์สำรอง หรือเลือกไฟล์ JSON ที่เคยสำรองไว้เพื่อนำข้อมูลกลับเข้าระบบ
+    </p>
+
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn btn-light" onclick="exportData()">⬇️ ดาวน์โหลดข้อมูลสำรอง</button>
+
+      <label class="btn btn-light file-label">
+        ⬆️ นำเข้าข้อมูลสำรอง
+        <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+      </label>
+    </div>
+
+    <p class="save-note">
+      การนำเข้าข้อมูลจะแทนที่ข้อมูลปัจจุบัน กรุณาสำรองข้อมูลก่อนนำเข้า
+    </p>
+  </div>
+
+  <div class="footer">
+    ระบบบันทึกข้อมูลอัตโนมัติทำงานภายในเบราว์เซอร์นี้
+  </div>
+
+</section>
+
+<div class="footer">© WANGKAPHOR SCHOOL | โรงเรียนวังกะพ้อ</div>
+
+</main>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal">
+    <div class="login-logo">🔐</div>
+    <h2 style="text-align:center">เข้าสู่ระบบโรงเรียน</h2>
+    <p style="text-align:center;color:var(--muted);font-size:11px">
+      สำหรับครูและผู้ดูแลระบบ
+    </p>
+
+    <div class="field-group">
+      <label>ชื่อผู้ใช้</label>
+      <input class="field" id="loginUsername" placeholder="กรอกชื่อผู้ใช้" autocomplete="username">
+    </div>
+
+    <div class="field-group">
+      <label>รหัสผ่าน</label>
+      <input class="field" id="loginPassword" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password">
+    </div>
+
+    <div id="loginError" style="color:var(--red);font-size:11px"></div>
+
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="closeModal('loginModal')">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="login()">เข้าสู่ระบบ</button>
+    </div>
+
+    <p style="font-size:10px;color:var(--muted);margin-top:18px">
+      บัญชีทดสอบ: admin / admin123 หรือ teacher / teacher123
+    </p>
+  </div>
+</div>
+
+<!-- RECORD MODAL -->
+<div class="modal-backdrop" id="recordModal">
+  <div class="modal">
+
+    <h2 id="recordModalTitle">เพิ่มข้อมูล</h2>
+
+    <input type="hidden" id="recordType">
+    <input type="hidden" id="recordId">
+
+    <div class="field-group">
+      <label>ชื่อเรื่อง / ชื่อกิจกรรม *</label>
+      <input class="field" id="recordTitle" placeholder="กรอกชื่อเรื่องหรือชื่อกิจกรรม">
+    </div>
+
+    <div class="form-row">
+      <div class="field-group">
+        <label>วันที่จัดกิจกรรม / วันที่ประกาศ</label>
+        <input class="field" id="recordDate" type="date">
+      </div>
+
+      <div class="field-group">
+        <label>Emoji หน้าปก</label>
+        <input class="field" id="recordEmoji" value="📅" maxlength="12">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>รายละเอียด</label>
+      <textarea class="field" id="recordDescription" placeholder="กรอกรายละเอียดของกิจกรรมหรือข้อมูล"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>หมวดหมู่ / กลุ่มเป้าหมาย</label>
+      <input class="field" id="recordCategory" placeholder="เช่น กิจกรรม / นักเรียนทุกระดับชั้น">
+    </div>
+
+    <div id="recordError" style="font-size:11px;color:var(--red)"></div>
+
+    <p class="save-note">
+      ร่างข้อมูลจะถูกบันทึกอัตโนมัติขณะกรอก และสามารถกู้คืนได้เมื่อเปิดฟอร์มอีกครั้งในเบราว์เซอร์เดิม
+    </p>
+
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="closeRecordForm()">ยกเลิก</button>
+      <button class="btn btn-primary" id="saveRecordButton" onclick="saveRecord()">บันทึกข้อมูล</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <h2 id="detailTitle"></h2>
+    <div id="detailBody" class="detail-text"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('detailModal')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal" style="max-width:390px;text-align:center">
+    <div style="font-size:55px">🗑️</div>
+    <h2>ยืนยันการลบข้อมูล</h2>
+    <p id="deleteMessage" style="font-size:12px;color:var(--muted);line-height:1.8">
+      คุณต้องการลบรายการนี้หรือไม่?
+    </p>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn btn-light" onclick="closeModal('deleteModal')">ยกเลิก</button>
+      <button class="btn btn-danger" id="confirmDeleteButton" onclick="confirmDelete()">ยืนยันลบ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+"use strict";
+
+/* =========================================
+   WANGKAPHOR SCHOOL APPLICATION
+   AUTO SAVE + DATA NORMALIZATION
+========================================= */
+
+const STORAGE_KEY = "wkp_school_complete_v5";
+const DRAFT_KEY = "wkp_school_record_draft_v5";
+
+/*
+  แก้ปัญหาประเภทข้อมูลไม่ตรงกันด้วยการกำหนด
+  ชื่อประเภทจากหน้าจอ -> ชื่อ array ในฐานข้อมูล
+*/
+const TYPE_MAP = Object.freeze({
+  news: "news",
+  activity: "activities",
+  activities: "activities",
+  scholarship: "scholarships",
+  scholarships: "scholarships",
+  award: "awards",
+  awards: "awards",
+  lost: "lost"
+});
+
+const TYPE_LABELS = Object.freeze({
+  news: "ข่าวประชาสัมพันธ์",
+  activities: "กิจกรรมโรงเรียน",
+  scholarships: "ทุนการศึกษา",
+  awards: "เกียรติบัตรและผลงาน",
+  lost: "ของหายได้คืน"
+});
+
+const DEFAULT_DATA = {
+  news: [],
+  activities: [],
+  scholarships: [],
+  awards: [],
+  lost: [],
+  school: {
+    history: "ยินดีต้อนรับสู่เว็บไซต์โรงเรียนวังกะพ้อ",
+    vision: "มุ่งพัฒนาผู้เรียนให้มีความรู้ มีคุณธรรม และมีทักษะที่จำเป็นต่อการดำรงชีวิต"
+  }
+};
+
+let appData = loadData();
+let currentUser = null;
+let pendingDelete = null;
+let isDeleting = false;
+let draftTimer = null;
+
+/* =========================================
+   DATA HELPERS
+========================================= */
+
+function clone(value){
+  return JSON.parse(JSON.stringify(value));
+}
+
+function normalizeType(type){
+  const key = String(type || "").trim().toLowerCase();
+  return TYPE_MAP[key] || null;
+}
+
+function getCollection(type){
+  const key = normalizeType(type);
+
+  if(!key || !Array.isArray(appData[key])){
+    return null;
+  }
+
+  return appData[key];
+}
+
+function makeId(){
+  if(window.crypto && typeof window.crypto.randomUUID === "function"){
+    return "wkp_" + window.crypto.randomUUID();
+  }
+
+  return "wkp_" + Date.now().toString(36) + "_" +
+    Math.random().toString(36).slice(2,10);
+}
+
+function normalizeRecord(item, type){
+  const record = item && typeof item === "object" ? item : {};
+
+  return {
+    id: String(record.id || makeId()),
+    title: String(record.title || ""),
+    date: String(record.date || ""),
+    emoji: String(record.emoji || defaultEmoji(type)),
+    description: String(record.description || ""),
+    category: String(record.category || "ทั่วไป"),
+    updatedAt: String(record.updatedAt || "")
+  };
+}
+
+function defaultEmoji(type){
+  const key = normalizeType(type);
+
+  const emojis = {
+    news: "📰",
+    activities: "📅",
+    scholarships: "🎓",
+    awards: "🏆",
+    lost: "🎒"
+  };
+
+  return emojis[key] || "📄";
+}
+
+function normalizeData(raw){
+  const source = raw && typeof raw === "object" ? raw : {};
+
+  const result = {
+    news: Array.isArray(source.news)
+      ? source.news.map(item => normalizeRecord(item,"news")) : [],
+
+    activities: Array.isArray(source.activities)
+      ? source.activities.map(item => normalizeRecord(item,"activities")) : [],
+
+    scholarships: Array.isArray(source.scholarships)
+      ? source.scholarships.map(item => normalizeRecord(item,"scholarships")) : [],
+
+    awards: Array.isArray(source.awards)
+      ? source.awards.map(item => normalizeRecord(item,"awards")) : [],
+
+    lost: Array.isArray(source.lost)
+      ? source.lost.map(item => normalizeRecord(item,"lost")) : [],
+
+    school: {
+      history: String(source.school?.history ?? DEFAULT_DATA.school.history),
+      vision: String(source.school?.vision ?? DEFAULT_DATA.school.vision)
+    }
+  };
+
+  return result;
+}
+
+/* =========================================
+   AUTO SAVE ENGINE
+========================================= */
+
+function setSaveStatus(message, error = false){
+  const el = document.getElementById("saveStatus");
+  if(!el)return;
+
+  el.textContent = message;
+
+  const indicator = el.parentElement;
+
+  if(error){
+    indicator.style.background = "#fff0f0";
+    indicator.style.color = "#b83232";
+  }else{
+    indicator.style.background = "#e9f8f1";
+    indicator.style.color = "#15966a";
+  }
+}
+
+function saveData(){
+  try{
+    const serialized = JSON.stringify(appData);
+
+    localStorage.setItem(STORAGE_KEY, serialized);
+
+    setSaveStatus("บันทึกแล้ว");
+
+    updateDashboard();
+
+    return true;
+
+  }catch(error){
+    console.error("AUTO SAVE ERROR:", error);
+
+    setSaveStatus("บันทึกไม่สำเร็จ", true);
+
+    toast(
+      "บันทึกข้อมูลไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม กรุณาดาวน์โหลดข้อมูลสำรอง",
+      "error"
+    );
+
+    return false;
+  }
+}
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if(!raw){
+      return clone(DEFAULT_DATA);
+    }
+
+    return normalizeData(JSON.parse(raw));
+
+  }catch(error){
+    console.error("LOAD ERROR:", error);
+    return clone(DEFAULT_DATA);
+  }
+}
+
+/*
+  บันทึกร่างฟอร์มระหว่างพิมพ์
+  ใช้ debounce เพื่อไม่เขียน localStorage ทุกตัวอักษร
+*/
+function saveDraft(){
+  if(!document.getElementById("recordModal")?.classList.contains("show")){
+    return;
+  }
+
+  const draft = {
+    type: document.getElementById("recordType").value,
+    id: document.getElementById("recordId").value,
+    title: document.getElementById("recordTitle").value,
+    date: document.getElementById("recordDate").value,
+    emoji: document.getElementById("recordEmoji").value,
+    description: document.getElementById("recordDescription").value,
+    category: document.getElementById("recordCategory").value,
+    savedAt: new Date().toISOString()
+  };
+
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    setSaveStatus("บันทึกร่างแล้ว");
+  }catch(error){
+    console.warn("Draft save error:", error);
+    setSaveStatus("บันทึกร่างไม่ได้", true);
+  }
+}
+
+function scheduleDraftSave(){
+  clearTimeout(draftTimer);
+
+  setSaveStatus("กำลังบันทึก...");
+
+  draftTimer = setTimeout(saveDraft, 450);
+}
+
+function restoreDraft(type, id){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY);
+
+    if(!raw)return false;
+
+    const draft = JSON.parse(raw);
+
+    if(draft.type !== type || String(draft.id || "") !== String(id || "")){
+      return false;
+    }
+
+    document.getElementById("recordTitle").value = draft.title || "";
+    document.getElementById("recordDate").value = draft.date || "";
+    document.getElementById("recordEmoji").value = draft.emoji || defaultEmoji(type);
+    document.getElementById("recordDescription").value = draft.description || "";
+    document.getElementById("recordCategory").value = draft.category || "";
+
+    return true;
+
+  }catch(error){
+    console.warn("Draft restore error:",error);
+    return false;
+  }
+}
+
+function clearDraft(){
+  clearTimeout(draftTimer);
+
+  try{
+    localStorage.removeItem(DRAFT_KEY);
+  }catch(error){
+    console.warn(error);
+  }
+
+  setSaveStatus("บันทึกแล้ว");
+}
+
+/* =========================================
+   USER INTERFACE HELPERS
+========================================= */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function toast(message,type=""){
+  const area = document.getElementById("toastArea");
+  const el = document.createElement("div");
+
+  el.className = "toast " + type;
+  el.textContent = message;
+
+  area.appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  }, 3500);
+}
+
+function formatDate(date){
+  if(!date)return "ไม่ระบุวันที่";
+
+  const d = new Date(date + "T00:00:00");
+
+  if(Number.isNaN(d.getTime()))return date;
+
+  return d.toLocaleDateString("th-TH",{
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+  });
+}
+
+/* =========================================
+   MODAL SYSTEM
+========================================= */
+
+function openModal(id){
+  const modal = document.getElementById(id);
+
+  if(modal){
+    modal.classList.add("show");
+  }
+}
+
+function closeModal(id){
+  const modal = document.getElementById(id);
+
+  if(modal){
+    modal.classList.remove("show");
+  }
+}
+
+function closeRecordForm(){
+  closeModal("recordModal");
+  clearDraft();
+}
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+  backdrop.addEventListener("click", event => {
+    if(event.target === backdrop){
+      backdrop.classList.remove("show");
+
+      if(backdrop.id === "recordModal"){
+        clearDraft();
+      }
+    }
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape"){
+    document.querySelectorAll(".modal-backdrop.show").forEach(modal => {
+      modal.classList.remove("show");
+
+      if(modal.id === "recordModal"){
+        clearDraft();
+      }
+    });
+  }
+});
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showPage(page){
+  const target = document.getElementById("page-" + page);
+
+  if(!target){
+    toast("ไม่พบหน้าที่ต้องการ","error");
+    return;
+  }
+
+  if(page === "manage" && !currentUser){
+    toast("กรุณาเข้าสู่ระบบก่อน","error");
+    openLogin();
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active",btn.dataset.page === page);
+  });
+
+  renderCurrentPage(page);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderCurrentPage(page){
+  switch(page){
+    case "home":
+      renderHome();
+      break;
+    case "news":
+      renderNews();
+      break;
+    case "activities":
+      renderActivities();
+      break;
+    case "scholarships":
+      renderCollection("scholarship");
+      break;
+    case "awards":
+      renderCollection("award");
+      break;
+    case "lost":
+      renderCollection("lost");
+      break;
+    case "about":
+      renderSchoolInfo();
+      break;
+    case "manage":
+      renderManage();
+      break;
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
+
+/* =========================================
+   AUTHENTICATION DEMO
+========================================= */
+
+const DEMO_ACCOUNTS = {
+  admin:{
+    password:"admin123",
+    name:"ผู้ดูแลระบบ",
+    role:"admin"
+  },
+  teacher:{
+    password:"teacher123",
+    name:"คุณครู",
+    role:"teacher"
+  }
+};
+
+function openLogin(){
+  document.getElementById("loginError").textContent = "";
+  document.getElementById("loginUsername").value = "";
+  document.getElementById("loginPassword").value = "";
+  openModal("loginModal");
+}
+
+function login(){
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const account = DEMO_ACCOUNTS[username];
+
+  if(!account || account.password !== password){
+    document.getElementById("loginError").textContent =
+      "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+    return;
+  }
+
+  currentUser = {
+    username,
+    name:account.name,
+    role:account.role
+  };
+
+  closeModal("loginModal");
+
+  updateUserInterface();
+
+  toast("เข้าสู่ระบบสำเร็จ","success");
+}
+
+function logout(){
+  currentUser = null;
+
+  updateUserInterface();
+
+  showPage("home");
+
+  toast("ออกจากระบบเรียบร้อยแล้ว");
+}
+
+function updateUserInterface(){
+  const logged = Boolean(currentUser);
+
+  document.getElementById("userStatus").textContent =
+    logged
+      ? currentUser.name + (currentUser.role === "admin" ? " (แอดมิน)" : " (ครู)")
+      : "ผู้ใช้งานทั่วไป";
+
+  document.getElementById("loginButton").hidden = logged;
+  document.getElementById("logoutButton").hidden = !logged;
+  document.getElementById("manageNav").hidden = !logged;
+
+  [
+    "addNewsButton",
+    "addActivityButton",
+    "addScholarshipButton",
+    "addAwardButton",
+    "addLostButton"
+  ].forEach(id => {
+    document.getElementById(id).hidden = !logged;
+  });
+
+  refreshAll();
+}
+
+function requireLogin(){
+  if(!currentUser){
+    toast("กรุณาเข้าสู่ระบบก่อนใช้งาน","error");
+    openLogin();
+    return false;
+  }
+
+  return true;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+function updateDashboard(){
+  const count = key => appData[key].length;
+
+  document.getElementById("statNews").textContent = count("news");
+  document.getElementById("statActivities").textContent = count("activities");
+  document.getElementById("statScholarships").textContent = count("scholarships");
+
+  document.getElementById("manageNews").textContent = count("news");
+  document.getElementById("manageActivities").textContent = count("activities");
+
+  document.getElementById("manageOther").textContent =
+    count("scholarships") + count("awards") + count("lost");
+
+  document.getElementById("activityCount").textContent = count("activities");
+}
+
+/* =========================================
+   CARD GENERATOR
+========================================= */
+
+function makeCards(type,items,showActions=true){
+  const key = normalizeType(type);
+
+  if(!key){
+    console.error("Unknown card type:",type);
+    return `<div class="empty"><div>⚠️</div>ไม่พบประเภทข้อมูล</div>`;
+  }
+
+  if(!Array.isArray(items) || items.length === 0){
+    return `
+      <div class="empty">
+        <div>📭</div>
+        ยังไม่มีข้อมูลในขณะนี้
+      </div>
+    `;
+  }
+
+  return items.map(item => {
+    const title = escapeHTML(item.title);
+    const emoji = escapeHTML(item.emoji || defaultEmoji(key));
+    const description = escapeHTML(item.description || "");
+    const date = escapeHTML(formatDate(item.date));
+    const category = escapeHTML(item.category || "ทั่วไป");
+    const canManage = showActions && Boolean(currentUser);
+
+    const safeId = escapeHTML(item.id);
+
+    return `
+      <article class="activity-card">
+
+        <div class="activity-cover">${emoji}</div>
+
+        <div class="activity-content">
+
+          <span class="tag">${category}</span>
+
+          <h3>${title}</h3>
+
+          <p>📅 ${date}</p>
+
+          <p>
+            ${description.slice(0,150)}
+            ${description.length > 150 ? "..." : ""}
+          </p>
+
+          <div class="card-actions">
+
+            <button class="btn btn-light"
+              data-action="view"
+              data-id="${safeId}"
+              data-type="${key}">
+              อ่านเพิ่มเติม
+            </button>
+
+            ${canManage ? `
+              <button class="btn btn-light"
+                data-action="edit"
+                data-id="${safeId}"
+                data-type="${key}">
+                ✏️ แก้ไข
+              </button>
+
+              <button class="btn btn-danger"
+                data-action="delete"
+                data-id="${safeId}"
+                data-type="${key}">
+                🗑️ ลบ
+              </button>
+            ` : ""}
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+  }).join("");
+}
+
+/* ใช้ event delegation ป้องกันปุ่มในรายการทำงานผิดพลาด */
+document.addEventListener("click",event => {
+  const button = event.target.closest("[data-action]");
+
+  if(!button)return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  const type = button.dataset.type;
+
+  if(action === "view") viewRecord(id,type);
+  if(action === "edit") editRecord(id,type);
+  if(action === "delete") askDelete(id,type);
+});
+
+/* =========================================
+   PAGE RENDERING
+========================================= */
+
+function renderHome(){
+  document.getElementById("homeActivities").innerHTML =
+    makeCards("activity",appData.activities.slice(0,3),false);
+
+  updateDashboard();
+}
+
+function renderNews(){
+  const query = (
+    document.getElementById("newsSearch")?.value || ""
+  ).toLowerCase();
+
+  const list = appData.news.filter(item =>
+    (item.title + " " + item.description + " " + item.category)
+      .toLowerCase()
+      .includes(query)
+  );
+
+  document.getElementById("newsList").innerHTML =
+    makeCards("news",list);
+}
+
+function renderActivities(){
+  const query = (
+    document.getElementById("activitySearch")?.value || ""
+  ).toLowerCase();
+
+  const list = appData.activities.filter(item =>
+    (item.title + " " + item.description + " " + item.category)
+      .toLowerCase()
+      .includes(query)
+  );
+
+  document.getElementById("activityList").innerHTML =
+    makeCards("activity",list);
+
+  document.getElementById("activityCount").textContent = list.length;
+}
+
+function renderCollection(type){
+  const key = normalizeType(type);
+
+  if(!key){
+    toast("ไม่พบหมวดข้อมูล","error");
+    return;
+  }
+
+  const elementId = {
+    scholarships:"scholarshipList",
+    awards:"awardList",
+    lost:"lostList"
+  }[key];
+
+  const element = document.getElementById(elementId);
+
+  if(element){
+    element.innerHTML = makeCards(key,appData[key]);
+  }
+}
+
+/* =========================================
+   OPEN ADD FORM
+========================================= */
+
+function openRecordForm(type){
+  if(!requireLogin())return;
+
+  /*
+    สำคัญ:
+    type = activity จะถูกแปลงเป็น activities
+    ก่อนนำไปใช้ทุกครั้ง
+  */
+  const key = normalizeType(type);
+
+  if(!key){
+    toast("ไม่พบประเภทข้อมูลที่ต้องการเพิ่ม: " + type,"error");
+    console.error("INVALID TYPE:",type);
+    return;
+  }
+
+  document.getElementById("recordType").value = key;
+  document.getElementById("recordId").value = "";
+
+  document.getElementById("recordModalTitle").textContent =
+    "เพิ่ม" + TYPE_LABELS[key];
+
+  document.getElementById("recordTitle").value = "";
+  document.getElementById("recordDate").value =
+    new Date().toISOString().slice(0,10);
+
+  document.getElementById("recordEmoji").value = defaultEmoji(key);
+  document.getElementById("recordDescription").value = "";
+  document.getElementById("recordCategory").value = "";
+  document.getElementById("recordError").textContent = "";
+
+  openModal("recordModal");
+
+  const restored = restoreDraft(key,"");
+
+  if(restored){
+    toast("กู้คืนร่างข้อมูลอัตโนมัติแล้ว","success");
+  }else{
+    saveDraft();
+  }
+}
+
+/* =========================================
+   SAVE RECORD - FIXED TYPE HANDLING
+========================================= */
+
+function saveRecord(){
+  if(!requireLogin())return;
+
+  const rawType = document.getElementById("recordType").value;
+  const type = normalizeType(rawType);
+  const id = document.getElementById("recordId").value.trim();
+
+  const title = document.getElementById("recordTitle").value.trim();
+  const date = document.getElementById("recordDate").value;
+  const emoji = document.getElementById("recordEmoji").value.trim();
+  const description = document.getElementById("recordDescription").value.trim();
+  const category = document.getElementById("recordCategory").value.trim() || "ทั่วไป";
+
+  const errorBox = document.getElementById("recordError");
+
+  errorBox.textContent = "";
+
+  /*
+    ตรวจประเภทด้วย normalizeType
+    ไม่ตรวจ appData[type] จากชื่อเดิมโดยตรง
+  */
+  if(!type){
+    errorBox.textContent =
+      "ไม่พบประเภทข้อมูล กรุณาปิดหน้าต่างแล้วเปิดฟอร์มใหม่";
+    console.error("INVALID RECORD TYPE:",rawType);
+    return;
+  }
+
+  const collection = getCollection(type);
+
+  if(!collection){
+    errorBox.textContent = "ไม่สามารถเข้าถึงรายการข้อมูลได้";
+    console.error("COLLECTION NOT FOUND:",type);
+    return;
+  }
+
+  if(!title){
+    errorBox.textContent = "กรุณากรอกชื่อเรื่องหรือชื่อกิจกรรม";
+    document.getElementById("recordTitle").focus();
+    return;
+  }
+
+  const record = {
+    id: id || makeId(),
+    title,
+    date,
+    emoji: emoji || defaultEmoji(type),
+    description,
+    category,
+    updatedAt: new Date().toISOString()
+  };
+
+  if(id){
+    const index = collection.findIndex(item =>
+      String(item.id) === String(id)
+    );
+
+    if(index === -1){
+      errorBox.textContent = "ไม่พบข้อมูลที่ต้องการแก้ไข";
+      return;
+    }
+
+    collection[index] = record;
+
+  }else{
+    collection.unshift(record);
+  }
+
+  const saved = saveData();
+
+  if(!saved){
+    if(id){
+      const index = collection.findIndex(item => item.id === id);
+      if(index !== -1) collection.splice(index,1);
+    }else{
+      const index = collection.findIndex(item => item.id === record.id);
+      if(index !== -1) collection.splice(index,1);
+    }
+
+    return;
+  }
+
+  clearDraft();
+  closeModal("recordModal");
+
+  refreshAll();
+
+  toast(
+    id ? "แก้ไขข้อมูลสำเร็จและบันทึกแล้ว" : "เพิ่มข้อมูลสำเร็จและบันทึกอัตโนมัติแล้ว",
+    "success"
+  );
+}
+
+/* =========================================
+   EDIT RECORD
+========================================= */
+
+function editRecord(id,type){
+  if(!requireLogin())return;
+
+  const key = normalizeType(type);
+
+  if(!key){
+    toast("ประเภทข้อมูลไม่ถูกต้อง","error");
+    return;
+  }
+
+  const collection = getCollection(key);
+  const record = collection?.find(item =>
+    String(item.id) === String(id)
+  );
+
+  if(!record){
+    toast("ไม่พบข้อมูลที่ต้องการแก้ไข","error");
+    return;
+  }
+
+  document.getElementById("recordType").value = key;
+  document.getElementById("recordId").value = record.id;
+
+  document.getElementById("recordModalTitle").textContent =
+    "แก้ไข" + TYPE_LABELS[key];
+
+  document.getElementById("recordTitle").value = record.title || "";
+  document.getElementById("recordDate").value = record.date || "";
+  document.getElementById("recordEmoji").value =
+    record.emoji || defaultEmoji(key);
+
+  document.getElementById("recordDescription").value =
+    record.description || "";
+
+  document.getElementById("recordCategory").value =
+    record.category || "";
+
+  document.getElementById("recordError").textContent = "";
+
+  openModal("recordModal");
+
+  restoreDraft(key,record.id);
+  saveDraft();
+}
+
+/* =========================================
+   VIEW RECORD
+========================================= */
+
+function viewRecord(id,type){
+  const key = normalizeType(type);
+
+  if(!key){
+    toast("ไม่พบประเภทข้อมูล","error");
+    return;
+  }
+
+  const record = getCollection(key)?.find(item =>
+    String(item.id) === String(id)
+  );
+
+  if(!record){
+    toast("ไม่พบข้อมูล","error");
+    return;
+  }
+
+  document.getElementById("detailTitle").textContent =
+    (record.emoji || "📄") + " " + record.title;
+
+  document.getElementById("detailBody").textContent =
+    "ประเภท: " + TYPE_LABELS[key] +
+    "\nวันที่: " + formatDate(record.date) +
+    "\nหมวดหมู่: " + (record.category || "ทั่วไป") +
+    "\n\n" + (record.description || "ไม่มีรายละเอียดเพิ่มเติม");
+
+  openModal("detailModal");
+}
+
+/* =========================================
+   DELETE RECORD - FIXED
+========================================= */
+
+function askDelete(id,type){
+  if(!requireLogin())return;
+
+  const key = normalizeType(type);
+
+  if(!key){
+    toast("ประเภทข้อมูลไม่ถูกต้อง","error");
+    return;
+  }
+
+  const collection = getCollection(key);
+
+  if(!collection){
+    toast("ไม่พบรายการข้อมูล","error");
+    return;
+  }
+
+  const record = collection.find(item =>
+    String(item.id) === String(id)
+  );
+
+  if(!record){
+    toast("ไม่พบรายการที่ต้องการลบ","error");
+    return;
+  }
+
+  pendingDelete = {
+    id:String(id),
+    type:key
+  };
+
+  isDeleting = false;
+
+  document.getElementById("deleteMessage").textContent =
+    'คุณกำลังจะลบ "' + record.title + '" ออกจาก' + TYPE_LABELS[key];
+
+  const button = document.getElementById("confirmDeleteButton");
+
+  button.disabled = false;
+  button.textContent = "ยืนยันลบ";
+
+  openModal("deleteModal");
+}
+
+function confirmDelete(){
+  if(isDeleting)return;
+
+  if(!pendingDelete){
+    toast("ไม่พบรายการที่กำลังจะลบ","error");
+    closeModal("deleteModal");
+    return;
+  }
+
+  if(!requireLogin())return;
+
+  isDeleting = true;
+
+  const button = document.getElementById("confirmDeleteButton");
+
+  button.disabled = true;
+  button.textContent = "กำลังลบ...";
+
+  try{
+    const {id,type} = pendingDelete;
+
+    const key = normalizeType(type);
+    const collection = getCollection(key);
+
+    if(!collection){
+      throw new Error("ไม่พบหมวดข้อมูลที่ต้องการลบ");
+    }
+
+    const index = collection.findIndex(item =>
+      String(item.id) === String(id)
+    );
+
+    if(index === -1){
+      throw new Error("ไม่พบรายการที่ต้องการลบ");
+    }
+
+    const removed = collection.splice(index,1)[0];
+
+    const saved = saveData();
+
+    if(!saved){
+      collection.splice(index,0,removed);
+      throw new Error("บันทึกการลบไม่สำเร็จ");
+    }
+
+    pendingDelete = null;
+
+    closeModal("deleteModal");
+
+    refreshAll();
+
+    toast("ลบ" + TYPE_LABELS[key] + "สำเร็จแล้ว","success");
+
+  }catch(error){
+    console.error("DELETE ERROR:",error);
+
+    toast(error.message || "เกิดข้อผิดพลาดในการลบ","error");
+
+    button.disabled = false;
+    button.textContent = "ลองอีกครั้ง";
+
+  }finally{
+    isDeleting = false;
+  }
+}
+
+/* =========================================
+   MANAGEMENT PAGE
+========================================= */
+
+function renderManage(){
+  if(!currentUser)return;
+
+  updateDashboard();
+
+  renderManageList("activities","manageActivityList");
+  renderManageList("news","manageNewsList");
+
+  document.getElementById("editHistory").value =
+    appData.school.history || "";
+
+  document.getElementById("editVision").value =
+    appData.school.vision || "";
+}
+
+function renderManageList(type,elementId){
+  const key = normalizeType(type);
+  const element = document.getElementById(elementId);
+
+  if(!key || !element)return;
+
+  const items = appData[key];
+
+  if(items.length === 0){
+    element.innerHTML = `
+      <div class="empty">
+        <div>📭</div>
+        ยังไม่มี${TYPE_LABELS[key]}
+      </div>
+    `;
+    return;
+  }
+
+  element.innerHTML = items.map(item => `
+    <div class="manage-row">
+
+      <div class="manage-row-title">
+        <strong>${escapeHTML(item.emoji)} ${escapeHTML(item.title)}</strong>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">
+          ${escapeHTML(formatDate(item.date))}
+        </div>
+      </div>
+
+      <div class="manage-row-actions">
+        <button class="btn btn-light"
+          data-action="edit"
+          data-id="${escapeHTML(item.id)}"
+          data-type="${key}">
+          ✏️ แก้ไข
+        </button>
+
+        <button class="btn btn-danger"
+          data-action="delete"
+          data-id="${escapeHTML(item.id)}"
+          data-type="${key}">
+          🗑️ ลบ
+        </button>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+/* =========================================
+   SCHOOL INFORMATION
+========================================= */
+
+function saveSchoolInfo(){
+  if(!requireLogin())return;
+
+  appData.school.history =
+    document.getElementById("editHistory").value;
+
+  appData.school.vision =
+    document.getElementById("editVision").value;
+
+  if(saveData()){
+    renderSchoolInfo();
+    toast("บันทึกข้อมูลโรงเรียนอัตโนมัติแล้ว","success");
+  }
+}
+
+function renderSchoolInfo(){
+  document.getElementById("schoolHistory").textContent =
+    appData.school.history || "";
+
+  document.getElementById("schoolVision").textContent =
+    appData.school.vision || "";
+}
+
+/* =========================================
+   EXPORT BACKUP
+========================================= */
+
+function exportData(){
+  if(!requireLogin())return;
+
+  const payload = {
+    app:"Wangkaphor School",
+    version:5,
+    exportedAt:new Date().toISOString(),
+    data:appData
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(payload,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "wangkaphor-school-backup-" +
+    new Date().toISOString().slice(0,10) + ".json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+
+  toast("ดาวน์โหลดข้อมูลสำรองแล้ว","success");
+}
+
+/* =========================================
+   IMPORT BACKUP
+========================================= */
+
+async function importData(event){
+  if(!requireLogin())return;
+
+  const file = event.target.files?.[0];
+
+  if(!file)return;
+
+  try{
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+
+    const rawData = parsed.data || parsed;
+
+    if(!rawData || typeof rawData !== "object"){
+      throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+    }
+
+    const normalized = normalizeData(rawData);
+
+    const confirmed = window.confirm(
+      "ต้องการนำเข้าข้อมูลจากไฟล์นี้หรือไม่? ข้อมูลปัจจุบันจะถูกแทนที่"
+    );
+
+    if(!confirmed)return;
+
+    const oldData = appData;
+
+    appData = normalized;
+
+    if(!saveData()){
+      appData = oldData;
+      throw new Error("ไม่สามารถบันทึกข้อมูลที่นำเข้าได้");
+    }
+
+    refreshAll();
+
+    toast("นำเข้าข้อมูลสำเร็จ","success");
+
+  }catch(error){
+    console.error("IMPORT ERROR:",error);
+    toast("นำเข้าไม่สำเร็จ: " + error.message,"error");
+
+  }finally{
+    event.target.value = "";
+  }
+}
+
+/* =========================================
+   REFRESH ALL
+========================================= */
+
+function refreshAll(){
+  renderHome();
+  renderNews();
+  renderActivities();
+
+  renderCollection("scholarship");
+  renderCollection("award");
+  renderCollection("lost");
+
+  renderSchoolInfo();
+
+  if(currentUser){
+    renderManage();
+  }
+
+  updateDashboard();
+}
+
+/* =========================================
+   DRAFT AUTO SAVE EVENTS
+========================================= */
+
+[
+  "recordTitle",
+  "recordDate",
+  "recordEmoji",
+  "recordDescription",
+  "recordCategory"
+].forEach(id => {
+  const field = document.getElementById(id);
+
+  field.addEventListener("input",scheduleDraftSave);
+  field.addEventListener("change",scheduleDraftSave);
+});
+
+/* บันทึกข้อมูลล่าสุดก่อนออกจากหน้าเว็บ */
+window.addEventListener("pagehide",() => {
+  try{
+    if(document.getElementById("recordModal").classList.contains("show")){
+      saveDraft();
+    }
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));
+  }catch(error){
+    console.warn("Page hide save error:",error);
+  }
+});
+
+/* ตรวจจับการเปลี่ยนข้อมูลจากแท็บอื่น */
+window.addEventListener("storage",event => {
+  if(event.key === STORAGE_KEY && event.newValue){
+    try{
+      appData = normalizeData(JSON.parse(event.newValue));
+      refreshAll();
+      toast("อัปเดตข้อมูลจากแท็บอื่นแล้ว","success");
+    }catch(error){
+      console.warn("Storage sync error:",error);
+    }
+  }
+});
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+function initialize(){
+  updateUserInterface();
+  renderSchoolInfo();
+  refreshAll();
+  setSaveStatus("พร้อมบันทึก");
+}
+
+initialize();
+
+</script>
+</body>
+</html>
